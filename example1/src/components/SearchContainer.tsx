@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
-import SearchForm from "@/components/SearchForm";
+import { useCallback, useEffect, useRef, useState } from "react";
 import ImageGrid from "@/components/ImageGrid";
 import ImageModal from "@/components/ImageModal";
+import SearchForm from "@/components/SearchForm";
 import type { UnsplashImage, UnsplashSearchResponse } from "@/types/unsplash";
 import styles from "./SearchContainer.module.css";
 
@@ -25,7 +25,7 @@ export default function SearchContainer() {
 
     try {
       const response = await fetch(
-        `/api/unsplash/search?query=${encodeURIComponent(searchQuery)}&page=${pageNum}&per_page=12`
+        `/api/unsplash/search?query=${encodeURIComponent(searchQuery)}&page=${pageNum}&per_page=12`,
       );
 
       if (!response.ok) {
@@ -48,12 +48,15 @@ export default function SearchContainer() {
     }
   }, []); // 依存配列は空（state更新関数は安定している）
 
-  const handleSearch = useCallback((searchQuery: string) => {
-    setQuery(searchQuery);
-    setPage(1);
-    setImages([]);
-    searchImages(searchQuery, 1);
-  }, [searchImages]);
+  const handleSearch = useCallback(
+    (searchQuery: string) => {
+      setQuery(searchQuery);
+      setPage(1);
+      setImages([]);
+      searchImages(searchQuery, 1);
+    },
+    [searchImages],
+  );
 
   // loadMoreにsearchImagesを依存配列に追加（依存配列の問題を修正）
   const loadMore = useCallback(() => {
@@ -71,7 +74,7 @@ export default function SearchContainer() {
           loadMore();
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.1 },
     );
 
     const currentTarget = observerTarget.current;
@@ -117,9 +120,7 @@ export default function SearchContainer() {
 
       {hasMore && <div ref={observerTarget} className={styles.loadingTrigger} />}
 
-      {isLoading && page > 1 && (
-        <div className={styles.loading}>読み込み中...</div>
-      )}
+      {isLoading && page > 1 && <div className={styles.loading}>読み込み中...</div>}
 
       <ImageModal image={selectedImage} onClose={handleCloseModal} />
     </>

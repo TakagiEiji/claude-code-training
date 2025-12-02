@@ -16,15 +16,10 @@ export default function Home() {
         />
         <div className={styles.intro}>
           <h1>Next.js Image Search</h1>
-          <p>
-            Unsplash APIを使った画像検索アプリケーション
-          </p>
+          <p>Unsplash APIを使った画像検索アプリケーション</p>
         </div>
         <div className={styles.ctas}>
-          <Link
-            className={styles.primary}
-            href="/search"
-          >
+          <Link className={styles.primary} href="/search">
             画像を検索
           </Link>
           <a

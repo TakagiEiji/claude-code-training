@@ -21,6 +21,14 @@ export default function ImageGrid({ images, onImageClick }: ImageGridProps) {
           key={image.id}
           className={styles.gridItem}
           onClick={() => onImageClick(image)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              onImageClick(image);
+            }
+          }}
+          role="button"
+          tabIndex={0}
         >
           <Image
             src={image.urls.small}
