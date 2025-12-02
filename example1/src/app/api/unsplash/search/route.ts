@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
 import type { UnsplashSearchResponse } from "@/types/unsplash";
 
 const UNSPLASH_API_BASE = "https://api.unsplash.com";
@@ -11,17 +11,11 @@ export async function GET(request: NextRequest) {
   const perPage = searchParams.get("per_page") || "12";
 
   if (!query) {
-    return NextResponse.json(
-      { error: "検索クエリが必要です" },
-      { status: 400 }
-    );
+    return NextResponse.json({ error: "検索クエリが必要です" }, { status: 400 });
   }
 
   if (!ACCESS_KEY) {
-    return NextResponse.json(
-      { error: "Unsplash APIキーが設定されていません" },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: "Unsplash APIキーが設定されていません" }, { status: 500 });
   }
 
   try {
@@ -50,9 +44,6 @@ export async function GET(request: NextRequest) {
     });
   } catch (error) {
     console.error("Unsplash API error:", error);
-    return NextResponse.json(
-      { error: "画像の検索に失敗しました" },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: "画像の検索に失敗しました" }, { status: 500 });
   }
 }

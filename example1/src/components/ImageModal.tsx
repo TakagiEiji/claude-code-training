@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
 import Image from "next/image";
+import { useEffect } from "react";
 import type { UnsplashImage } from "@/types/unsplash";
 import styles from "./ImageModal.module.css";
 
@@ -34,9 +34,27 @@ export default function ImageModal({ image, onClose }: ImageModalProps) {
   }
 
   return (
-    <div className={styles.modalOverlay} onClick={onClose}>
-      <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
-        <button className={styles.closeButton} onClick={onClose}>
+    <div
+      className={styles.modalOverlay}
+      onClick={onClose}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onClose();
+        }
+      }}
+      role="button"
+      tabIndex={0}
+      aria-label="Close modal"
+    >
+      <div
+        className={styles.modalContent}
+        onClick={(e) => e.stopPropagation()}
+        onKeyDown={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+      >
+        <button type="button" className={styles.closeButton} onClick={onClose}>
           ✕
         </button>
 
@@ -74,9 +92,7 @@ export default function ImageModal({ image, onClose }: ImageModalProps) {
           </div>
 
           {(image.description || image.alt_description) && (
-            <p className={styles.description}>
-              {image.description || image.alt_description}
-            </p>
+            <p className={styles.description}>{image.description || image.alt_description}</p>
           )}
 
           <div className={styles.actions}>

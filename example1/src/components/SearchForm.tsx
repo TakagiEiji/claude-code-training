@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { type FormEvent, useState } from "react";
 import styles from "./SearchForm.module.css";
 
 interface SearchFormProps {
@@ -29,11 +29,7 @@ export default function SearchForm({ onSearch, isLoading }: SearchFormProps) {
           className={styles.searchInput}
           disabled={isLoading}
         />
-        <button
-          type="submit"
-          className={styles.searchButton}
-          disabled={isLoading || !query.trim()}
-        >
+        <button type="submit" className={styles.searchButton} disabled={isLoading || !query.trim()}>
           {isLoading ? "検索中..." : "検索"}
         </button>
       </div>
